@@ -41,9 +41,18 @@ const { searchParams, maxResults, deltaMode, agencyContains } = input;
 // Under FREE pricing (and local runs) there is no event map to charge against,
 // so pushData must be called without an event name. Passing one to a non-PPE
 // Actor is how you get a run that pushes nothing.
-const isPayPerEvent = Actor.getChargingManager().getPricingInfo().isPayPerEvent;
+const chargingManager = Actor.getChargingManager();
+const isPayPerEvent = chargingManager.getPricingInfo().isPayPerEvent;
 if (!isPayPerEvent) {
     log.info('Actor is not running under pay-per-event pricing; results will not be charged.');
+} else {
+    // Logged every run on purpose. A paid run that delivers records but charges
+    // nothing is this Actor's known historical failure mode, and it is silent:
+    // nothing errors, results look perfect, and the revenue is simply absent.
+    log.info('Pay-per-event pricing active', {
+        maxTotalChargeUsd: chargingManager.getMaxTotalChargeUsd(),
+        chargeableOpportunities: chargingManager.calculateMaxEventChargeCountWithinLimit(CHARGE_EVENT),
+    });
 }
 
 const delta = await DeltaTracker.open();
@@ -148,6 +157,10 @@ for (let page = 0; delivered < maxResults && !chargeLimitReached; page++) {
 
         delivered++;
         delta.record(result);
+
+        if (isPayPerEvent && delivered === 1) {
+            log.info('First charge result', { chargeResult: pushResult });
+        }
 
         if (pushResult && (pushResult as { eventChargeLimitReached?: boolean }).eventChargeLimitReached) {
             log.warning('Run charge limit reached, stopping cleanly.', { delivered });
