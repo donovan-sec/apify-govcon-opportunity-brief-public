@@ -1,0 +1,59 @@
+{
+    "title": "Input schema of the SAM.gov Federal Contract Opportunities Scraper",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "apiKey": {
+            "title": "SAM.gov API Key (optional)",
+            "type": "string",
+            "description": "Your own SAM.gov API key, if you have one. If left blank, the Actor operator's key is used instead — no SAM.gov account required.",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "keywords": {
+            "title": "Keywords (Title Search)",
+            "type": "string",
+            "description": "Filter opportunities by title keywords (e.g. 'cybersecurity', 'cloud services').",
+            "editor": "textfield",
+            "default": ""
+        },
+        "naicsCodes": {
+            "title": "NAICS Codes",
+            "type": "array",
+            "description": "Filter by NAICS code. Only the first code is used (API limitation). Common IT codes: 541512, 541519, 541690.",
+            "editor": "stringList",
+            "prefill": ["541512"]
+        },
+        "procurementType": {
+            "title": "Procurement Type",
+            "type": "string",
+            "description": "Filter by notice type: o=Solicitation, p=Presolicitation, a=Award, s=Special Notice, r=Sources Sought. Leave blank for all.",
+            "editor": "textfield",
+            "default": ""
+        },
+        "postedWithinDays": {
+            "title": "Posted Within (Days)",
+            "type": "integer",
+            "description": "Only return opportunities posted within this many days. Max 365.",
+            "default": 30,
+            "minimum": 1,
+            "maximum": 365
+        },
+        "maxResults": {
+            "title": "Max Results",
+            "type": "integer",
+            "description": "Maximum number of opportunities to return. API returns up to 1000 per page.",
+            "default": 1000,
+            "minimum": 1,
+            "maximum": 100000
+        },
+        "includeExpired": {
+            "title": "Include Expired Opportunities",
+            "type": "boolean",
+            "description": "If true, includes opportunities past their response deadline.",
+            "default": false
+        }
+    },
+    "required": []
+}
+

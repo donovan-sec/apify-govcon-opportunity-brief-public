@@ -1,0 +1,18 @@
+{
+    "actorSpecification": 1,
+    "name": "sam-gov-contract-scraper",
+    "title": "SAM.gov Federal Contract Opportunities Scraper",
+    "description": "Scrapes federal contract opportunities from SAM.gov including solicitation details, agency info, deadlines, and NAICS codes.",
+    "version": "0.0",
+    "meta": {
+        "templateId": "ai-generated-actor",
+        "generatedBy": "claude-sonnet-4-6"
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile"
+}
+
