@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { resolveInput } from './input.js';
-import { buildSearchUrl, formatFilterDate, setAsideLabel } from './sam.js';
+import { buildSearchUrl, detailFetchIsBroken, formatFilterDate, setAsideLabel } from './sam.js';
 import { matchesAgency, normalize } from './normalize.js';
 import type { Opportunity, SamDetailResponse, SamSearchResult } from './types.js';
 
@@ -175,6 +175,27 @@ describe('normalize', () => {
     test('a non-numeric award amount becomes null, not NaN', () => {
         const row = normalize(searchResult, { ...detail, data2: { ...detail.data2, award: { amount: 'TBD' } } }, 'new');
         expect(row.awardAmount).toBeNull();
+    });
+});
+
+describe('detailFetchIsBroken', () => {
+    // Aborting on a tiny sample would kill a 4-record run over one bad notice.
+    test('ignores failures below the minimum sample', () => {
+        expect(detailFetchIsBroken(4, 4)).toBe(false);
+        expect(detailFetchIsBroken(19, 19)).toBe(false);
+    });
+
+    test('trips when the endpoint is gone', () => {
+        expect(detailFetchIsBroken(500, 500)).toBe(true);
+        expect(detailFetchIsBroken(100, 90)).toBe(true);
+    });
+
+    // SAM.gov answered every detail request on the 2026-08-24 live run, and a
+    // partial outage should keep serving the notices it can complete.
+    test('tolerates a healthy or partly degraded run', () => {
+        expect(detailFetchIsBroken(500, 0)).toBe(false);
+        expect(detailFetchIsBroken(500, 40)).toBe(false);
+        expect(detailFetchIsBroken(100, 80)).toBe(false);
     });
 });
 

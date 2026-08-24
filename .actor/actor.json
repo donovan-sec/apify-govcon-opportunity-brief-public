@@ -2,7 +2,7 @@
     "actorSpecification": 1,
     "name": "sam-gov-contract-scraper",
     "title": "SAM.gov Federal Contracts + Contracting Officer Contacts",
-    "description": "Pull US federal contract opportunities from SAM.gov: solicitations, sources sought and awards, each with the contracting officer's name and email. Filter by NAICS, set-aside, PSC, notice type and place of performance. No SAM.gov API key or account required.",
+    "description": "Pull US federal contract opportunities from SAM.gov: solicitations, sources sought and awards, most carrying the contracting officer's name and email. Filter by NAICS, set-aside, PSC, notice type and place of performance. No SAM.gov API key or account required.",
     "version": "0.1",
     "defaultMemoryMbytes": 256,
     "minMemoryMbytes": 256,

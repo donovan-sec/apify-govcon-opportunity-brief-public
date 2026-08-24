@@ -135,7 +135,8 @@ export async function fetchSearchTotal(params: Record<string, string>): Promise<
  *
  * Returns null instead of throwing when a single notice can't be read, so one
  * withdrawn or malformed notice doesn't abort a 1000-record run. The caller
- * still emits the record using the search-level fields it already has.
+ * drops a notice it can't complete rather than emitting a search-level husk,
+ * so a null here costs that one notice, not the run.
  */
 export async function fetchNoticeDetail(noticeId: string): Promise<SamDetailResponse | null> {
     try {
@@ -147,6 +148,24 @@ export async function fetchNoticeDetail(noticeId: string): Promise<SamDetailResp
         });
         return null;
     }
+}
+
+/**
+ * Fraction of failed detail fetches that means the endpoint is gone rather
+ * than flaky, and the sample size below which the ratio means nothing.
+ *
+ * Detail failures drop the notice, so a broken endpoint delivers no records at
+ * all while still paging through the entire result set looking for one. This
+ * stops that walk. Set high on purpose: a partial outage should keep serving
+ * the notices it can, and only a near-total failure is worth aborting for.
+ */
+const DETAIL_FAILURE_ABORT_RATIO = 0.8;
+const DETAIL_FAILURE_MIN_SAMPLE = 20;
+
+/** True when detail fetches are failing at a rate that means the path moved. */
+export function detailFetchIsBroken(attempts: number, failures: number): boolean {
+    if (attempts < DETAIL_FAILURE_MIN_SAMPLE) return false;
+    return failures / attempts > DETAIL_FAILURE_ABORT_RATIO;
 }
 
 export const noticeUrl = (noticeId: string) => `https://sam.gov/opp/${noticeId}/view`;

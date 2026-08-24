@@ -4,7 +4,7 @@ Pull US federal contract opportunities straight from SAM.gov: solicitations, pre
 
 **No SAM.gov API key. No account. No registration.** Most SAM.gov scrapers make you go register for a government API key first, then quietly hit its undocumented daily request cap halfway through your run. This one reads SAM.gov's public endpoints directly, so there's nothing to sign up for and no quota to run out of.
 
-**Every notice comes with the contracting officer's name and email.** That's the field you actually need to act on an opportunity, and it's included at no extra charge.
+**Contracting officer contacts on nearly every notice.** Name, email and phone wherever SAM.gov publishes them: on a 500-notice sample, 99% carried an email. That's the field you actually need to act on an opportunity, and it's included at no extra charge.
 
 ## What you get per opportunity
 
@@ -65,6 +65,7 @@ You're charged per opportunity delivered to your dataset. Nothing else.
 - Duplicate notices are removed before delivery and never charged. SAM.gov publishes the same award twice more often than you'd think.
 - Notices skipped by delta mode are never charged.
 - Notices filtered out by the agency filter are never charged.
+- A notice the Actor can't read in full is dropped rather than delivered half empty, so you're never charged for a partial row. See Notes.
 - `maxResults` is a hard stop, so it doubles as your spend cap.
 
 ## Output views
@@ -78,7 +79,9 @@ Export to JSON, CSV, Excel or feed it straight into your CRM through the Apify A
 
 ## Notes
 
-This Actor reads the same public endpoints that power the SAM.gov website, so it returns exactly what a visitor to SAM.gov sees. It doesn't need credentials and doesn't touch anything that isn't already public.
+This Actor reads the same public endpoints that power the SAM.gov website, so the fields match what a visitor to SAM.gov sees on the notice page. It doesn't need credentials and doesn't touch anything that isn't already public.
+
+Now and then SAM.gov's detail service doesn't answer for a particular notice. That record is where the contacts, NAICS, PSC, set-aside and full description live, so without it the row would arrive as a title and little else. The Actor drops those notices instead of delivering them, and doesn't charge you for them. The run log tells you how many were dropped, and because they're never marked as seen, delta mode picks them up again next run. If you're comparing a run against a search on sam.gov itself, that's why the count can come back a little short. In the rare case it happens to nearly everything, the run stops with an error rather than handing you a thin dataset.
 
 A small number of notices don't publish an agency hierarchy. For those, the Actor looks the agency up separately so the `agency` field isn't left empty.
 

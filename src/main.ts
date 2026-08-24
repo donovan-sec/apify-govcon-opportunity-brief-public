@@ -5,6 +5,7 @@ import { resolveInput } from './input.js';
 import { matchesAgency, normalize } from './normalize.js';
 import {
     MAX_PAGE_SIZE,
+    detailFetchIsBroken,
     fetchNoticeDetail,
     fetchOrganization,
     fetchSearchPage,
@@ -74,6 +75,7 @@ let delivered = 0;
 let skippedUnchanged = 0;
 let skippedAgency = 0;
 let duplicates = 0;
+let detailAttempts = 0;
 let detailFailures = 0;
 let chargeLimitReached = false;
 
@@ -128,11 +130,31 @@ for (let page = 0; delivered < maxResults && !chargeLimitReached; page++) {
         fetchNoticeDetail(result._id),
     );
 
+    detailAttempts += candidates.length;
+    detailFailures += details.filter((detail) => detail === null).length;
+
+    // Incomplete notices are dropped below, so a dead detail endpoint delivers
+    // nothing while still paging through the whole result set hunting for a
+    // record it can complete. Stop instead of walking the federal register.
+    if (detailFetchIsBroken(detailAttempts, detailFailures)) {
+        await Actor.fail(
+            `SAM.gov's detail endpoint failed for ${detailFailures} of ${detailAttempts} notices, ` +
+                'so there is nothing complete left to deliver. The undocumented sam.gov/api/prod ' +
+                'paths have most likely changed and need re-deriving from browser devtools.',
+        );
+    }
+
     for (const [index, result] of candidates.entries()) {
         if (delivered >= maxResults) break;
 
+        // A notice without its detail record is missing contacts, NAICS, PSC,
+        // set-aside and the full description: the fields this Actor exists to
+        // provide. Drop it rather than shipping a search-level husk the user
+        // has to spot and filter out. Nothing is pushed, so nothing is charged,
+        // and `delta.record` below is never reached, so the notice comes back
+        // as new on the next run instead of being buried as already seen.
         const detail = details[index] ?? null;
-        if (detail === null) detailFailures++;
+        if (detail === null) continue;
 
         // Only a minority of notices arrive without an agency hierarchy; those
         // get a cached lookup so the agency fields aren't left empty.
@@ -182,13 +204,16 @@ log.info('Scrape complete', {
     duplicates,
     skippedUnchanged,
     skippedAgency,
+    detailAttempts,
     detailFailures,
     chargeLimitReached,
 });
 
 if (detailFailures > 0) {
     log.warning(
-        `${detailFailures} notice(s) shipped without detail fields (contacts, NAICS, PSC, full description) because SAM.gov's detail endpoint did not answer for them.`,
+        `${detailFailures} of ${detailAttempts} notice(s) were dropped because SAM.gov's detail ` +
+            'endpoint did not answer for them. They were neither delivered nor charged, and are ' +
+            'still marked unseen, so the next run will try them again.',
     );
 }
 
