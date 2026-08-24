@@ -1,12 +1,16 @@
 {
     "actorOutputSchemaVersion": 1,
-    "title": "Output schema of the SAM.gov Federal Contract Opportunities Scraper",
+    "title": "SAM.gov federal contract opportunities",
     "properties": {
         "overview": {
             "type": "string",
-            "title": "Contract Opportunities",
+            "title": "Opportunities",
             "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+        },
+        "contacts": {
+            "type": "string",
+            "title": "Contracting officer contacts",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=contacts"
         }
     }
 }
-

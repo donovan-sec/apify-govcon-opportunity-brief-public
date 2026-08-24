@@ -1,0 +1,163 @@
+{
+    "title": "SAM.gov Federal Contract Opportunities",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "keywords": {
+            "title": "Keywords",
+            "type": "string",
+            "description": "Full-text search across the notice, including the solicitation description. Leave blank to match everything inside your other filters.",
+            "editor": "textfield",
+            "example": "cybersecurity"
+        },
+        "naicsCodes": {
+            "title": "NAICS codes",
+            "type": "array",
+            "description": "Filter by NAICS industry code. All codes you enter are applied, not just the first. Common IT codes: 541512, 541519, 541690.",
+            "editor": "stringList",
+            "prefill": ["541512"],
+            "uniqueItems": true
+        },
+        "noticeTypes": {
+            "title": "Notice types",
+            "type": "array",
+            "description": "Which kinds of notice to return. Leave empty for all types.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["o", "p", "k", "r", "a", "s", "u", "g", "i"],
+                "enumTitles": [
+                    "Solicitation",
+                    "Presolicitation",
+                    "Combined Synopsis/Solicitation",
+                    "Sources Sought",
+                    "Award Notice",
+                    "Special Notice",
+                    "Justification and Approval (J&A)",
+                    "Sale of Surplus Property",
+                    "Intent to Bundle Requirements (DoD-Funded)"
+                ]
+            },
+            "uniqueItems": true
+        },
+        "setAsideCodes": {
+            "title": "Set-aside types",
+            "type": "array",
+            "description": "Only return opportunities reserved for these categories. Leave empty for all.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "SBA",
+                    "SBP",
+                    "8A",
+                    "8AN",
+                    "HZC",
+                    "HZS",
+                    "SDVOSBC",
+                    "SDVOSBS",
+                    "WOSB",
+                    "WOSBSS",
+                    "EDWOSB",
+                    "EDWOSBSS",
+                    "LAS",
+                    "IEE",
+                    "ISBEE",
+                    "BICiv",
+                    "VSA",
+                    "VSS"
+                ],
+                "enumTitles": [
+                    "Total Small Business Set-Aside",
+                    "Partial Small Business Set-Aside",
+                    "8(a) Set-Aside",
+                    "8(a) Sole Source",
+                    "HUBZone Set-Aside",
+                    "HUBZone Sole Source",
+                    "Service-Disabled Veteran-Owned Small Business Set-Aside",
+                    "Service-Disabled Veteran-Owned Small Business Sole Source",
+                    "Women-Owned Small Business Program Set-Aside",
+                    "Women-Owned Small Business Program Sole Source",
+                    "Economically Disadvantaged WOSB Set-Aside",
+                    "Economically Disadvantaged WOSB Sole Source",
+                    "Local Area Set-Aside",
+                    "Indian Economic Enterprise Set-Aside",
+                    "Indian Small Business Economic Enterprise Set-Aside",
+                    "Buy Indian Set-Aside",
+                    "Veteran-Owned Small Business Set-Aside",
+                    "Veteran-Owned Small Business Sole Source"
+                ]
+            },
+            "uniqueItems": true
+        },
+        "pscCodes": {
+            "title": "PSC codes",
+            "type": "array",
+            "description": "Filter by Product Service Code, for example D302 or Z2ED.",
+            "editor": "stringList",
+            "uniqueItems": true
+        },
+        "state": {
+            "title": "Place of performance state",
+            "type": "string",
+            "description": "Two-letter state code for where the work is performed, for example IA or VA.",
+            "editor": "textfield",
+            "example": "IA"
+        },
+        "agencyContains": {
+            "title": "Agency name contains",
+            "type": "string",
+            "description": "Keep only notices whose agency path contains this text, for example 'NAVY' or 'VETERANS AFFAIRS'. Applied after fetching, because SAM.gov only filters agencies by internal numeric ID.",
+            "editor": "textfield"
+        },
+        "postedWithinDays": {
+            "title": "Posted within (days)",
+            "type": "integer",
+            "description": "Only return notices posted in the last N days. Maximum 365.",
+            "default": 30,
+            "minimum": 1,
+            "maximum": 365
+        },
+        "activeOnly": {
+            "title": "Active only",
+            "type": "boolean",
+            "description": "Exclude notices that are past their response deadline or archived.",
+            "default": true
+        },
+        "maxResults": {
+            "title": "Max results",
+            "type": "integer",
+            "description": "Stop after delivering this many opportunities. Each delivered opportunity is one billable result, so this is your spend control.",
+            "default": 100,
+            "minimum": 1,
+            "maximum": 10000
+        },
+        "deltaMode": {
+            "title": "Delta mode (only new and changed)",
+            "type": "boolean",
+            "description": "Skip notices that are unchanged since your last run. Skipped notices cost nothing, which makes a daily or hourly monitor cheap. Each record is tagged new, updated or unchanged in the deltaStatus field.",
+            "default": false
+        },
+        "apiKey": {
+            "title": "SAM.gov API key (no longer needed)",
+            "type": "string",
+            "description": "Kept for backwards compatibility only. This Actor reads SAM.gov's public endpoints and does not need a key. Anything entered here is ignored.",
+            "editor": "textfield",
+            "isSecret": true,
+            "sectionCaption": "Legacy inputs"
+        },
+        "procurementType": {
+            "title": "Procurement type (legacy)",
+            "type": "string",
+            "description": "Superseded by 'Notice types'. A single-letter code here is mapped onto that field when it is empty.",
+            "editor": "textfield"
+        },
+        "includeExpired": {
+            "title": "Include expired (legacy)",
+            "type": "boolean",
+            "description": "Superseded by 'Active only'. Setting this true is the same as turning 'Active only' off.",
+            "default": false
+        }
+    },
+    "required": []
+}

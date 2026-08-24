@@ -1,18 +1,77 @@
 {
     "actorSpecification": 1,
     "name": "sam-gov-contract-scraper",
-    "title": "SAM.gov Federal Contract Opportunities Scraper",
-    "description": "Scrapes federal contract opportunities from SAM.gov including solicitation details, agency info, deadlines, and NAICS codes.",
-    "version": "0.0",
-    "meta": {
-        "templateId": "ai-generated-actor",
-        "generatedBy": "claude-sonnet-4-6"
-    },
-    "input": "./input_schema.json",
+    "title": "SAM.gov Federal Contracts + Contracting Officer Contacts",
+    "description": "Scrape US federal contract opportunities from SAM.gov with contracting officer names and emails, NAICS, PSC, set-aside and deadlines. No API key required.",
+    "version": "0.1",
+    "defaultMemoryMbytes": 512,
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 2048,
+    "input": "./INPUT_SCHEMA.json",
     "output": "./output_schema.json",
+    "dockerfile": "./Dockerfile",
     "storages": {
-        "dataset": "./dataset_schema.json"
-    },
-    "dockerfile": "../Dockerfile"
+        "dataset": {
+            "actorSpecification": 1,
+            "title": "Federal contract opportunities",
+            "views": {
+                "overview": {
+                    "title": "Overview",
+                    "transformation": {
+                        "fields": [
+                            "title",
+                            "agency",
+                            "noticeType",
+                            "setAside",
+                            "responseDeadline",
+                            "primaryContactEmail",
+                            "naicsCodes",
+                            "url"
+                        ]
+                    },
+                    "display": {
+                        "component": "table",
+                        "properties": {
+                            "title": { "label": "Opportunity" },
+                            "agency": { "label": "Agency" },
+                            "noticeType": { "label": "Type" },
+                            "setAside": { "label": "Set-aside" },
+                            "responseDeadline": { "label": "Deadline", "format": "date" },
+                            "primaryContactEmail": { "label": "Contact email" },
+                            "naicsCodes": { "label": "NAICS" },
+                            "url": { "label": "SAM.gov link", "format": "link" }
+                        }
+                    }
+                },
+                "contacts": {
+                    "title": "Contacts",
+                    "transformation": {
+                        "fields": [
+                            "title",
+                            "agency",
+                            "office",
+                            "primaryContactName",
+                            "primaryContactEmail",
+                            "primaryContactPhone",
+                            "responseDeadline",
+                            "url"
+                        ]
+                    },
+                    "display": {
+                        "component": "table",
+                        "properties": {
+                            "title": { "label": "Opportunity" },
+                            "agency": { "label": "Agency" },
+                            "office": { "label": "Office" },
+                            "primaryContactName": { "label": "Contracting officer" },
+                            "primaryContactEmail": { "label": "Email" },
+                            "primaryContactPhone": { "label": "Phone" },
+                            "responseDeadline": { "label": "Deadline", "format": "date" },
+                            "url": { "label": "SAM.gov link", "format": "link" }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
-
