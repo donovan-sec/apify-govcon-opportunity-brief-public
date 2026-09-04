@@ -18,6 +18,11 @@ const CHARGE_EVENT = 'opportunity';
 
 /** SAM.gov answers detail requests in ~100ms; this keeps a big run polite but quick. */
 const DETAIL_CONCURRENCY = 8;
+const FREE_OPPORTUNITY_LIMIT = 10;
+
+function isPayingApifyUser(): boolean {
+    return process.env.APIFY_USER_IS_PAYING === '1' || process.env.APIFY_USER_IS_PAYING === 'true';
+}
 
 /**
  * Identity of a notice for deduplication.
@@ -37,7 +42,10 @@ function dedupeKey(result: SamSearchResult): string {
 await Actor.init();
 
 const input = resolveInput(((await Actor.getInput()) ?? {}) as ActorInput);
-const { searchParams, maxResults, deltaMode, agencyContains } = input;
+const { searchParams, maxResults: requestedMaxResults, deltaMode, agencyContains } = input;
+const isPaying = isPayingApifyUser();
+const maxResults = isPaying ? requestedMaxResults : Math.min(requestedMaxResults, FREE_OPPORTUNITY_LIMIT);
+const freeTierLimited = !isPaying && maxResults < requestedMaxResults;
 
 // Under FREE pricing (and local runs) there is no event map to charge against,
 // so pushData must be called without an event name. Passing one to a non-PPE
@@ -65,6 +73,7 @@ log.info('Starting SAM.gov scrape', {
     deltaMode,
     agencyContains: agencyContains || '(none)',
     totalAvailable,
+    isPaying,
 });
 
 if (totalAvailable === 0) {
@@ -199,6 +208,12 @@ for (let page = 0; delivered < maxResults && !chargeLimitReached; page++) {
 
 await delta.save();
 
+if (freeTierLimited) {
+    await Actor.setStatusMessage(
+        `Free Apify plan limit reached — returned ${delivered} sample row(s). Upgrade to a paid Apify plan for full runs. Free-plan usage does not unlock full output.`,
+    );
+}
+
 log.info('Scrape complete', {
     delivered,
     duplicates,
@@ -207,6 +222,7 @@ log.info('Scrape complete', {
     detailAttempts,
     detailFailures,
     chargeLimitReached,
+    freeTierLimited,
 });
 
 if (detailFailures > 0) {

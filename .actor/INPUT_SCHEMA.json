@@ -127,7 +127,7 @@
         "maxResults": {
             "title": "Max results",
             "type": "integer",
-            "description": "Stop after delivering this many opportunities. Each delivered opportunity is one billable result, so this is your spend control.",
+            "description": "Stop after delivering this many opportunities. Free Apify plans receive up to 10 opportunities per run; paid plans receive the full requested maximum. Each delivered opportunity is one billable result, so this is your spend control.",
             "default": 100,
             "minimum": 1,
             "maximum": 10000

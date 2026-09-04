@@ -2,6 +2,10 @@
 
 Pull US federal contract opportunities straight from SAM.gov: solicitations, presolicitations, sources sought, special notices and awards, normalized into one flat row per notice.
 
+## Free-plan sample limit
+
+Free Apify plans receive up to 10 opportunities per run. Paid Apify plans receive the full `maxResults` output. Free-plan usage does not pay the creator for full pulls.
+
 **No SAM.gov API key. No account. No registration.** Most SAM.gov scrapers make you go register for a government API key first, then quietly hit its undocumented daily request cap halfway through your run. This one reads SAM.gov's public endpoints directly, so there's nothing to sign up for and no quota to run out of.
 
 **Contracting officer contacts on nearly every notice.** Name, email and phone wherever SAM.gov publishes them: on a 500-notice sample, 99% carried an email. That's the field you actually need to act on an opportunity, and it's included at no extra charge.

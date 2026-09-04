@@ -6,6 +6,9 @@
     "seoTitle": "SAM.gov Scraper: Federal Contracts + Officer Contacts",
     "seoDescription": "Scrape SAM.gov federal contract opportunities with contracting officer names and emails. Filter by NAICS, set-aside, PSC and state. No API key needed.",
     "version": "0.1",
+    "meta": {
+        "generatedBy": "Codex with GPT-5"
+    },
     "defaultMemoryMbytes": 256,
     "minMemoryMbytes": 256,
     "maxMemoryMbytes": 2048,
