@@ -6,7 +6,10 @@ import type { DeltaStatus, SamSearchResult } from './types.js';
  * a single run and is wiped between runs, including schedule-triggered ones,
  * which would make every notice look brand new on every run.
  */
-const STORE_NAME = 'sam-gov-delta-state';
+// Storage access is scoped per Actor under Apify's limited-permissions model.
+// Reusing the legacy SAM scraper's store name resolves to a store this Actor
+// cannot access and fails every paid run with HTTP 403.
+const STORE_NAME = 'govcon-opportunity-change-monitor-state';
 const STATE_KEY = 'seen-notices';
 const MAX_AGE_DAYS = 120;
 
