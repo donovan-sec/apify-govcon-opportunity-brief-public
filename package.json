@@ -1,8 +1,8 @@
 {
-  "name": "apify-sam-gov",
+  "name": "apify-govcon-opportunity-brief-public",
   "version": "0.1.0",
   "type": "module",
-  "description": "Apify actor: US federal contract opportunities from SAM.gov, with contracting officer contacts and no API key required.",
+  "description": "Apify Actor for new and updated SAM.gov opportunities with contracting officer contacts.",
   "private": true,
   "engines": {
     "node": ">=18"

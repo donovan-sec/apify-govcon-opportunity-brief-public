@@ -1,10 +1,10 @@
 {
     "actorSpecification": 1,
-    "name": "sam-gov-contract-scraper",
-    "title": "SAM.gov Federal Contracts + Contracting Officer Contacts",
-    "description": "Pull US federal contract opportunities from SAM.gov: solicitations, sources sought and awards, most carrying the contracting officer's name and email. Filter by NAICS, set-aside, PSC, notice type and place of performance. No SAM.gov API key or account required.",
-    "seoTitle": "SAM.gov Scraper: Federal Contracts + Officer Contacts",
-    "seoDescription": "Scrape SAM.gov federal contract opportunities with contracting officer names and emails. Filter by NAICS, set-aside, PSC and state. No API key needed.",
+    "name": "govcon-opportunity-change-monitor",
+    "title": "GovCon Opportunity Monitor + Contracting Contacts",
+    "description": "Find new and updated SAM.gov opportunities with contracting officer contacts. Filter by NAICS, agency, set-aside, PSC, notice type, state, and date. Delta mode keeps only actionable changes. No SAM.gov API key required.",
+    "seoTitle": "GovCon Opportunity Monitor for SAM.gov Contract Changes",
+    "seoDescription": "Monitor new and updated SAM.gov opportunities with contracting contacts. Filter by NAICS, agency, set-aside, PSC, notice type, and state.",
     "version": "0.1",
     "meta": {
         "generatedBy": "Codex with GPT-5"

@@ -1,6 +1,6 @@
-# SAM.gov Federal Contract Opportunities, with contracting officer contacts
+## What does GovCon Opportunity Monitor do?
 
-Pull US federal contract opportunities straight from SAM.gov: solicitations, presolicitations, sources sought, special notices and awards, normalized into one flat row per notice.
+Monitor new and updated US federal contract opportunities straight from [SAM.gov](https://sam.gov): solicitations, presolicitations, sources sought, special notices, and awards, normalized into one flat row per notice. Use it as a **SAM.gov API alternative** with saved schedules, integrations, and delta tracking.
 
 ## Free-plan sample limit
 
@@ -64,7 +64,7 @@ Pair it with a Schedule to get a standing feed of opportunities in your NAICS co
 
 ## Pricing
 
-You're charged per opportunity delivered to your dataset. Nothing else.
+You're charged **$0.002 per opportunity delivered**, plus $0.00005 when the Actor starts. A 100-opportunity run costs about $0.20 before Apify platform usage. Free Apify plans receive up to 10 sample opportunities per run; paid plans can receive the full requested output.
 
 - Duplicate notices are removed before delivery and never charged. SAM.gov publishes the same award twice more often than you'd think.
 - Notices skipped by delta mode are never charged.

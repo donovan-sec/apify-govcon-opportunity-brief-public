@@ -4,7 +4,8 @@ const DEFAULT_TIMEOUT_MS = 30_000;
 const MAX_ATTEMPTS = 4;
 const RETRY_STATUS = new Set([408, 425, 429, 500, 502, 503, 504]);
 
-const USER_AGENT = 'apify-sam-gov-scraper/1.0 (+https://apify.com/shipsatnight/sam-gov-contract-scraper)';
+const USER_AGENT =
+    'apify-govcon-opportunity-monitor/1.0 (+https://apify.com/shipsatnight/govcon-opportunity-change-monitor)';
 
 export class HttpError extends Error {
     constructor(
