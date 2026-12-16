@@ -1,4 +1,4 @@
-FROM apify/actor-node:20 AS builder
+FROM apify/actor-node:24 AS builder
 
 COPY package*.json ./
 RUN npm install --include=dev --audit=false
@@ -6,7 +6,7 @@ RUN npm install --include=dev --audit=false
 COPY . ./
 RUN npm run build
 
-FROM apify/actor-node:20
+FROM apify/actor-node:24
 
 COPY package*.json ./
 RUN npm --quiet set progress=false \

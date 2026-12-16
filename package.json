@@ -5,7 +5,7 @@
   "description": "Apify Actor for new and updated SAM.gov opportunities with contracting officer contacts.",
   "private": true,
   "engines": {
-    "node": ">=18"
+    "node": ">=24"
   },
   "scripts": {
     "build": "tsc",
@@ -15,7 +15,10 @@
     "test": "bun test"
   },
   "dependencies": {
-    "apify": "^3.7.2"
+    "apify": "^3.8.0"
+  },
+  "overrides": {
+    "basic-ftp": "6.2.6"
   },
   "devDependencies": {
     "@types/bun": "latest",
