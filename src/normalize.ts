@@ -54,7 +54,8 @@ function toAmount(value: string | null | undefined): number | null {
  * search result carries the readable notice type and the full agency
  * hierarchy, while only the detail record carries contacts, NAICS, PSC,
  * set-aside and the full description body. `detail` is null when the detail
- * fetch failed, in which case the row still ships with the search-level fields.
+ * fetch failed. This function can still build a search-level row for that
+ * case; the run drops it instead of pushing a partial record.
  */
 export function normalize(
     result: SamSearchResult,

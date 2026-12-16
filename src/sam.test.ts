@@ -146,7 +146,8 @@ describe('normalize', () => {
         expect(row.awardAmount).toBe(25292.5);
     });
 
-    // A failed detail fetch must still ship the row rather than lose the notice.
+    // normalize can still describe a notice whose detail fetch failed. The run
+    // drops that row rather than pushing it; this only checks the row shape.
     test('survives a missing detail record', () => {
         const row = normalize(searchResult, null, 'new');
         expect(row.title).toBe('Cyber support services');
