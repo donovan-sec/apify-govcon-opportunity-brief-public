@@ -142,7 +142,7 @@ export async function fetchNoticeDetail(noticeId: string): Promise<SamDetailResp
     try {
         return await fetchJson<SamDetailResponse>(`${DETAIL_URL}/${encodeURIComponent(noticeId)}`);
     } catch (err) {
-        log.warning('Could not fetch notice detail, emitting search-level fields only', {
+        log.warning('Could not fetch notice detail; dropping the notice instead of delivering a partial row', {
             noticeId,
             error: (err as Error).message,
         });

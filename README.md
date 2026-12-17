@@ -26,7 +26,7 @@ Free Apify plans receive up to 10 opportunities per run. Paid Apify plans receiv
 | `description` | Full solicitation text, converted to plain text |
 | `awardAmount`, `awardDate`, `awardNumber`, `awardee`, `awardeeUei` | Populated on award notices |
 | `isActive`, `isCanceled`, `modifiedDate` | Current status |
-| `deltaStatus` | `new`, `updated` or `unchanged` when delta mode is on |
+| `deltaStatus` | `new` or `updated` on rows delivered in delta mode. Unchanged notices are skipped and are not in the dataset. With delta mode off, every matching notice is still delivered and this field reflects stored history (`new` if it has not been seen) |
 
 ## Filters
 

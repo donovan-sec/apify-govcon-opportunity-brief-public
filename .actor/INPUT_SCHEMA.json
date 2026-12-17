@@ -135,7 +135,7 @@
         "deltaMode": {
             "title": "Delta mode (only new and changed)",
             "type": "boolean",
-            "description": "Skip notices that are unchanged since your last run. Skipped notices cost nothing, which makes a daily or hourly monitor cheap. Each record is tagged new, updated or unchanged in the deltaStatus field.",
+            "description": "Skip notices that are unchanged since your last run. Skipped notices are not delivered and cost nothing, which makes a daily or hourly monitor cheap. Delivered records are tagged new or updated.",
             "default": false
         },
         "apiKey": {
